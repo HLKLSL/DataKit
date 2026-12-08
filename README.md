@@ -26,7 +26,7 @@ In the repository settings, open **Pages**, select **Deploy from a branch**, cho
 - Supported local conversions include JPG/PNG/WebP to PDF or between supported image formats, text and Markdown, CSV and JSON, DOCX and HTML, and HEX and RGB.
 - JPG/PNG/WebP to PDF accepts multiple images for a combined PDF. Uploaded files appear as removable thumbnails; select a thumbnail to open its larger preview.
 - The calculator has a fixed F1–F12 shortcut bar for arithmetic, powers, roots, logarithms, pi and e.
-- Signing in to the demo Milena account enables a floral botanical theme with illustrated roses, tulips and winding greenery.
+- Signing in to the demo Milena account switches the interface to German and enables a floral botanical theme with illustrated roses, tulips and winding greenery.
 - Unsupported conversion targets are disabled. Browser-only audio/video transcoding and PDF-to-image export are intentionally unavailable.
 - PDF merging uses PDF-Lib, DOCX conversion uses JSZip, QR creation uses QRCode.js, QR reading uses jsQR, and vocabulary OCR uses PDF.js and Tesseract.js. These libraries and OCR language data are loaded from public CDNs when their tools are first used; an internet connection is needed for those first uses. Files are not sent to those libraries' servers.
 - The site extractor can read a public webpage URL (subject to CORS) or extract selectable text from a PDF locally. Scanned PDFs require OCR and are not handled by this tool.

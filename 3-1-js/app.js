@@ -441,6 +441,7 @@
 
   function initialize() {
     state.view = document.body.dataset.page || "home";
+    if (state.user === "Milena") state.language = "de";
     translate(state.language);
     $("#language").addEventListener("change", event => {
       state.language = event.target.value;
@@ -493,6 +494,10 @@
       }
       state.user = matchedUser;
       localStorage.setItem("datakit-user", matchedUser);
+      if (matchedUser === "Milena") {
+        state.language = "de";
+        translate(state.language);
+      }
       updateAccount();
       $("#account-dialog").close();
       if (state.view === "favourites") renderFavourites();
