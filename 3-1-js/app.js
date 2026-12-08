@@ -425,7 +425,9 @@
 
   function updateAccount() {
     updateGardenTheme();
-    $("#account-label").textContent = state.user || (translations[state.language]?.signIn || "Sign in");
+    const accountLabel = state.user || (translations[state.language]?.signIn || "Sign in");
+    $("#account-label").textContent = accountLabel;
+    $("#account-open").setAttribute("aria-label", accountLabel);
     $("#sign-out").hidden = !state.user;
     $("#login-form").hidden = Boolean(state.user);
     $("#login-error").textContent = "";
