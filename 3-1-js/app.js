@@ -468,7 +468,7 @@
 
   function initialize() {
     state.view = document.body.dataset.page || "home";
-    if (state.user === "Milena") state.language = "de";
+    if (state.user === "Milena" && !localStorage.getItem("datakit-language")) state.language = "de";
     translate(state.language);
     $("#language").addEventListener("change", event => {
       state.language = event.target.value;
