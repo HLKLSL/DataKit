@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="DataKit — thoughtful tools for files, words and everyday tasks.">
+  <title>DataKit — useful things, beautifully simple</title>
+  <link rel="stylesheet" href="../2-1-css/styles.css">
+  <script defer src="../3-1-js/app.js"></script>
+  <script defer src="../3-2-js/converters.js"></script>
+  <script defer src="../3-3-js/tools.js"></script>
+  <script defer src="../3-4-js/vocabulary.js"></script>
+</head>
+<body data-page="home">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DataKit home" data-home>
+        <span class="brand-mark" aria-hidden="true">d</span>
+        <span>DataKit</span>
+      </a>
+      <div class="topbar-actions">
+        <label class="sr-only" for="language">Language</label>
+        <select id="language" class="language-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="nl">Nederlands</option>
+          <option value="it">Italiano</option>
+          <option value="es">Español</option>
+          <option value="ru">Русский</option>
+          <option value="zh">中文</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle appearance">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
+        <button class="account-button" id="account-open" type="button"><span aria-hidden="true">◉</span> <span id="account-label">Sign in</span></button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-label" data-i18n="workspace">Your workspace</div>
+        <button class="nav-item nav-converter" type="button" data-view="convert"><span class="nav-icon">⇄</span><span data-i18n="converter">Converter</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item nav-tools" type="button" data-view="tools"><span class="nav-icon">✳</span><span data-i18n="tools">Tools</span><span class="nav-arrow">↗</span></button>
+        <button class="nav-item nav-favourites" type="button" data-view="favourites"><span class="nav-icon">☆</span><span data-i18n="favourites">Favourites</span><span class="nav-arrow">↗</span></button>
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-note"><span aria-hidden="true">◈</span><span data-i18n="privacy">Your files stay on your device.</span></div>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <section class="view-panel active" id="view-home" data-view-panel="home">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow" data-i18n="goodDay">A little more done, a little less fuss.</span>
+              <h1 data-i18n="heroTitle">Useful things.<br><span>Beautifully simple.</span></h1>
+              <p data-i18n="heroDescription">Everything you need, right where you need it.</p>
+            </div>
+            <div class="hero-orbit" aria-hidden="true"><span>✦</span><i>↗</i><b>◌</b></div>
+          </div>
+          <div class="dashboard-intro">
+            <span class="eyebrow" data-i18n="startHere">Start here</span>
+            <h2 data-i18n="popularTools">One place. Three simple choices.</h2>
+          </div>
+          <div class="dashboard-choices">
+            <button class="dashboard-choice choice-converter" type="button" data-go="convert">
+              <span class="choice-index">01</span><span class="choice-icon">⇄</span>
+              <span class="choice-copy"><b data-i18n="converter">Converter</b><small>Move between file formats</small></span><span class="choice-arrow">↗</span>
+            </button>
+            <button class="dashboard-choice choice-tools" type="button" data-go="tools">
+              <span class="choice-index">02</span><span class="choice-icon">✳</span>
+              <span class="choice-copy"><b data-i18n="tools">Tools</b><small>Useful things for everyday work</small></span><span class="choice-arrow">↗</span>
+            </button>
+            <button class="dashboard-choice choice-favourites" type="button" data-go="favourites">
+              <span class="choice-index">03</span><span class="choice-icon">☆</span>
+              <span class="choice-copy"><b data-i18n="favourites">Favourites</b><small>Your personal shortcuts</small></span><span class="choice-arrow">↗</span>
+            </button>
+          </div>
+          <div class="home-footnote" data-i18n="staticNote">Runs in your browser. No account or upload required.</div>
+        </section>
+
+        <section class="view-panel" id="view-convert" data-view-panel="convert">
+          <div class="page-title"><span class="eyebrow" data-i18n="converter">File converter</span><h1 data-i18n="convertTitle">Pick a file. Make it work.</h1><p data-i18n="convertIntro">Choose a category and the format you have. We’ll show only formats you can convert to.</p></div>
+          <div class="converter-card convert-setup" id="convert-setup">
+            <div class="step-heading"><span class="step-number">STEP 01</span><h2 data-i18n="chooseSource">Choose both formats</h2><p data-i18n="chooseSourceHint">Choose a source first, then a highlighted destination. Click a selected format again to clear it.</p></div>
+            <div class="format-stage">
+              <div class="format-list" id="format-options"></div>
+            </div>
+            <div class="format-status" id="format-hint" aria-live="polite">Choose a source format to see your options.</div>
+            <button class="button-primary continue-button" id="go-to-conversion" type="button" disabled><span data-i18n="continueConversion">Continue to conversion</span><span>→</span></button>
+          </div>
+
+          <div class="converter-card conversion-workbench" id="conversion-workbench" hidden>
+            <div class="workbench-topline">
+              <button class="text-button back-button" id="back-to-formats" type="button">← <span data-i18n="changeFormats">Change formats</span></button>
+              <span class="step-number">STEP 02 · <span data-i18n="yourFile">YOUR FILE</span></span>
+            </div>
+            <div class="workbench-title">
+              <div><h2 id="conversion-title">Convert your file</h2><p id="conversion-subtitle">Choose a file to begin.</p></div>
+              <button class="direction-switch" id="swap-formats" type="button" aria-label="Switch conversion direction" aria-pressed="false">
+                <span class="switch-label" id="switch-from">PNG</span><span class="switch-track"><i></i></span><span class="switch-label" id="switch-to">PDF</span>
+              </button>
+            </div>
+            <div class="sr-only" aria-hidden="true"><select id="source-format"></select><select id="target-format"></select></div>
+            <div class="format-hint workbench-hint" id="format-hint-workbench" aria-live="polite"></div>
+            <div class="colour-entry" id="colour-entry" hidden>
+              <div class="colour-input-fields" id="colour-input-fields"></div>
+              <div class="colour-swatch" id="colour-swatch"><span></span><small>Live preview</small></div>
+              <p class="colour-result" id="colour-result" aria-live="polite"></p>
+            </div>
+            <div class="upload-zone" id="upload-zone">
+              <input id="convert-file" type="file" hidden>
+              <button id="choose-file" class="upload-button" type="button"><span class="upload-icon">↑</span><strong data-i18n="chooseFile">Choose a file</strong><span data-i18n="orDrop">or drop it here</span></button>
+              <div id="file-preview" class="file-preview" hidden></div>
+              <div id="file-count" class="file-count"></div>
+            </div>
+            <div class="action-row">
+              <div class="quality-anchor"><div class="quality-popover" id="quality-warning" role="status" hidden></div></div>
+              <button id="convert-button" class="button-primary" type="button" data-i18n="convertButton">Convert file</button>
+              <button id="download-button" class="button-primary" type="button" hidden data-i18n="downloadButton">Download file ↓</button>
+            </div>
+            <p class="privacy-inline"><span>◈</span> <span data-i18n="privacy">Your files stay on your device.</span></p>
+          </div>
+          <div class="unsupported-note" id="media-note" hidden><span>ⓘ</span><p data-i18n="mediaNote">Audio and video conversions are shown as unavailable: reliable media transcoding needs a larger processing engine than a static browser page can provide.</p></div>
+        </section>
+
+        <section class="view-panel" id="view-tools" data-view-panel="tools">
+          <div class="page-title"><span class="eyebrow" data-i18n="tools">Quick tools</span><h1 data-i18n="toolsTitle">Small tools, big help.</h1><p data-i18n="toolsIntro">Handy utilities, right here in your browser.</p></div>
+          <div class="tool-grid">
+            <button class="tool-card" type="button" data-open-tool="qr"><span class="tool-icon tint-blue">▦</span><b data-i18n="qrTools">QR reader &amp; maker</b><small data-i18n="qrToolsSub">Scan or create a code</small><span class="tool-arrow">↗</span></button>
+            <button class="tool-card" type="button" data-open-tool="pdf-merge"><span class="tool-icon tint-coral">▤</span><b data-i18n="mergePdf">PDF merger</b><small data-i18n="mergePdfSub">Bring documents together</small><span class="tool-arrow">↗</span></button>
+            <button class="tool-card" type="button" data-open-tool="site"><span class="tool-icon tint-violet">⌕</span><b data-i18n="siteExtractor">Single site extractor</b><small data-i18n="siteSub">Collect readable page text</small><span class="tool-arrow">↗</span></button>
+            <button class="tool-card" type="button" data-open-tool="math"><span class="tool-icon tint-green">∑</span><b data-i18n="calculator">Math calculator</b><small data-i18n="calculatorSub">Quick, safe calculations</small><span class="tool-arrow">↗</span></button>
+            <button class="tool-card" type="button" data-open-tool="youtube"><span class="tool-icon tint-pink">▶</span><b data-i18n="youtubeHelper">YouTube link helper</b><small data-i18n="youtubeSub">Open a video on YouTube</small><span class="tool-arrow">↗</span></button>
+            <button class="tool-card" type="button" data-open-tool="vocab"><span class="tool-icon tint-gold">Aa</span><b data-i18n="vocabExtractor">Vocabulary extractor</b><small data-i18n="vocabSub">Turn notes into JSON</small><span class="tool-arrow">↗</span></button>
+          </div>
+          <div id="tool-workspace" class="tool-workspace" hidden></div>
+        </section>
+
+        <section class="view-panel" id="view-favourites" data-view-panel="favourites">
+          <div class="page-title"><span class="eyebrow" data-i18n="favourites">Favourites</span><h1 data-i18n="savedTools">Your go-to tools.</h1><p id="favourites-description" data-i18n="favouritePrompt">Sign in to see your personal favourites.</p></div>
+          <div class="tool-grid" id="favourites-grid"></div>
+          <button class="button-secondary" id="favourites-sign-in" type="button" data-i18n="signIn">Sign in</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="account-dialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="icon-button close-button" aria-label="Close">×</button></form>
+    <div class="modal-mark">d</div>
+    <span class="eyebrow" data-i18n="welcomeBack">Welcome back</span>
+    <h2 data-i18n="signIn">Sign in</h2>
+    <p data-i18n="demoAccountNote">Demo accounts only. This static site does not provide secure authentication.</p>
+    <form id="login-form" class="login-form">
+      <label for="username" data-i18n="name">Name</label><input id="username" autocomplete="username" required>
+      <label for="password" data-i18n="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="button-primary" type="submit" data-i18n="signIn">Sign in</button>
+    </form>
+    <button class="text-button signout-button" id="sign-out" type="button" hidden data-i18n="signOut">Sign out</button>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
