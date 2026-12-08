@@ -224,6 +224,31 @@
       savedTools: "आपके पसंदीदा टूल।", favouritePrompt: "पसंदीदा देखने के लिए साइन इन करें।",
       signIn: "साइन इन", welcomeBack: "वापस स्वागत है", demoAccountNote: "केवल डेमो खाते। यह साइट सुरक्षित प्रमाणीकरण नहीं देती।",
       name: "नाम", password: "पासवर्ड", signOut: "साइन आउट"
+    },
+    la: {
+      workspace: "Spatium tuum", home: "Domus", converter: "Conversio", tools: "Instrumenta",
+      favourites: "Dilecta", categories: "Genera", images: "Imagines et PDF", text: "Textus et data",
+      media: "Media", colour: "Colores", privacy: "Fasciculi tui in artificio tuo manent.",
+      goodDay: "Paulo plura efficias, paulo minus laboris.", heroTitle: "Res utiles.<br><span>Eleganter simplices.</span>",
+      heroDescription: "Omnia quae tibi necessaria sunt, ibi ubi ea requiris.", startHere: "Hic incipe",
+      popularTools: "Unus locus. Tres electiones simplices.", seeAll: "Omnia instrumenta ↗", imageToPdf: "Imagines in PDF",
+      imageToPdfSub: "JPG, PNG aut WebP", qrTools: "Lector et creator QR", qrToolsSub: "Codicem lege aut crea",
+      mergePdf: "PDF coniunge", mergePdfSub: "Documenta coniunge", vocabExtractor: "Excerptor vocabulorum",
+      vocabSub: "Notas in JSON converte", fileFormats: "Formae fasciculorum", convertTitle: "Fasciculum elige. Utere.",
+      allFormats: "Omnes formae ↗", staticNote: "In navigatro tuo operatur. Ne ratio quidem nec fasciculi transmissio requiritur.",
+      convertIntro: "Elige genus fasciculi quod habes. Formae compatibiles coloratae manent, incompatibiles canescunt.",
+      chooseSource: "Utramque formam elige", chooseSourceHint: "Primum fontem elige, deinde destinationem illustratam. Iterum preme ut selectionem deleas.",
+      continueConversion: "Perge ad conversionem", changeFormats: "Formas muta", yourFile: "FASCICULUS TUUS",
+      fromFormat: "A", toFormat: "Ad", chooseFile: "Fasciculum elige", chooseFiles: "Imagines elige", orDrop: "vel hic depone",
+      convertButton: "Fasciculum converte", downloadButton: "Fasciculum depone ↓",
+      mediaNote: "Conversio instrumentorum audio et video non praesto est: machina transcodificationis amplior requiritur quam pagina statica praebere potest.",
+      toolsTitle: "Parva instrumenta, magnum auxilium.", toolsIntro: "Instrumenta utilia hic in navigatro tuo.",
+      siteExtractor: "Extractor unius paginae", siteSub: "Textum paginae legibilem collige",
+      calculator: "Calculator", calculatorSub: "Computationes celeres et tutae",
+      youtubeHelper: "Auxilium nexuum YouTube", youtubeSub: "Videum YouTube aperi",
+      savedTools: "Instrumenta tua dilecta.", favouritePrompt: "Intra ut instrumenta tua dilecta videas.",
+      signIn: "Intra", welcomeBack: "Salve, rediisti", demoAccountNote: "Rationes demonstrationis tantum. Haec pagina statica authenticationem securam non praebet.",
+      name: "Nomen", password: "Tessera", signOut: "Exi"
     }
   };
 

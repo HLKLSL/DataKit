@@ -1,6 +1,6 @@
 # DataKit
 
-DataKit is a static, GitHub Pages–ready collection of file converters and small browser tools. The interface is English by default and includes German, French, Dutch, Italian, Spanish, Russian, Chinese and Hindi. Selected files are processed in the browser; this project has no server or account backend.
+DataKit is a static, GitHub Pages–ready collection of file converters and small browser tools. The interface is English by default and includes German, French, Dutch, Italian, Spanish, Russian, Chinese, Hindi and Latin. Selected files are processed in the browser; this project has no server or account backend.
 
 ## Project layout
 
